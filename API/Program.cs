@@ -13,11 +13,32 @@ builder.Services.AddDbContext<DatingAppDBContext>(opt =>
     opt.UseSqlServer(connectionString);
 });
 
+builder.Services.AddCors();
+
+// Define CORS policy
+// builder.Services.AddCors(options =>
+// {
+//     options.AddPolicy("AllowAngularDev",
+//         policy => policy
+//             .WithOrigins("https://localhost:4200") // <-- Angular URL
+//             .AllowAnyHeader()
+//             .AllowAnyMethod()
+//     );
+// });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("https://localhost:4200"));
+
+// Use CORS BEFORE mapping controllers
+// app.UseCors("AllowAngularDev");
+
 app.MapControllers();
 
+
 app.Run();
+
+
 
